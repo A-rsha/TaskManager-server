@@ -9,7 +9,7 @@ const app=express();
 app.use(express.json())
 
 app.use(cors({
-  origin: "https://vercel.com/a-rshas-projects/task-manager-client-p5es",
+  origin: "https://task-manager-client-three-self.vercel.app",
   credentials: true
 }));
 
