@@ -7,7 +7,11 @@ const authRoutes = require("./routes/authRoutes")
 const taskRoutes=require("./routes/taskRoutes")
 const app=express();
 app.use(express.json())
-app.use(cors())
+
+app.use(cors({
+  origin: "https://vercel.com/a-rshas-projects/task-manager-client-p5es",
+  credentials: true
+}));
 
 app.use("/api/auth", authRoutes);
 app.use("/api/tasks",taskRoutes);
@@ -17,6 +21,8 @@ mongoose
   .then(() => console.log("MongoDB connected"))
   .catch((err) => console.log(err));
 
-app.listen(3002,()=>{
-    console.log("server is running on port 3002")
+  const PORT = process.env.PORT || 3002;
+
+app.listen(PORT,()=>{
+    console.log(`server is running on port ${PORT}`)
 })
